@@ -1,0 +1,21 @@
+name: Scorecard comparison
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Compare verified revisions with OpenSSF Scorecard
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/ikovalev750-gif/demo-victim.git victim
+          docker pull ghcr.io/ossf/scorecard:latest
+          image=$(docker image inspect --format '{{.Id}}' ghcr.io/ossf/scorecard:latest)
+          for rev in 3f6a5e4f85272f796ce6598c1113eca074d61c2d d22f8f3418ed6c61090370618496d1445344126e; do
+            git -C victim checkout --quiet --detach "$rev"
+            echo "=== Revision $rev ==="
+            docker run --rm -v "$PWD/victim:/repo:ro" "$image" --local=/repo --checks=Pinned-Dependencies --show-details
+          done
