@@ -1,0 +1,10 @@
+
+name: Demo Action
+description: Safe DevSecOps demonstration
+
+runs:
+  using: composite
+  steps:
+    - name: Run demo
+      shell: bash
+      run: echo "Safe action executed successfully"
