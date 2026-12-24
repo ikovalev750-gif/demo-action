@@ -1,4 +1,3 @@
-
 name: Demo Action
 description: Safe DevSecOps demonstration
 
@@ -7,4 +6,5 @@ runs:
   steps:
     - name: Run demo
       shell: bash
-      run: echo "Safe action executed successfully"
+      run: |
+        echo "DEMO: Action behavior changed"
